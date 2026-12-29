@@ -1,14 +1,14 @@
 # Xbox 手柄遥控车
 
-用 Xbox 手柄驾驶遥控车。ESP32 通过低功耗蓝牙（BLE）接收手柄输入，再通过 PWM 信号控制电子调速器（电调）和转向舵机。
+**main · 当前版**　|　[legacy · 旧版](https://github.com/Unicorn-Ulink/RC-vehicle/blob/legacy/README.zh-CN.md)　|　[test · 实验程序](https://github.com/Unicorn-Ulink/RC-vehicle/blob/test/README.zh-CN.md)　|　[English](README.md)
 
-[English](README.md) · [手柄操作](#手柄操作) · [硬件接线](#硬件接线) · [固件配置](#固件配置) · [实车照片](#实车照片)
+用 Xbox 手柄通过低功耗蓝牙（BLE）驾驶遥控车。ESP32 控制油门、刹车和转向，启动时的**油门上限为 60%**。
 
-![src.ino 对应的 Xbox 手柄按键图，详细操作见下表](images/controls.svg)
+[手柄操作](#手柄操作) · [硬件接线](#硬件接线) · [固件配置](#固件配置) · [实车照片](#实车照片)
+
+![当前版 Xbox 按键图，LT 刹车，A 限制油门，完整操作见下表](images/controls.svg)
 
 ## 手柄操作
-
-以下操作对应 [src.ino](src.ino)。每次启动时，**油门上限默认为 60%**。
 
 | 按键 | 功能 |
 | --- | --- |
@@ -19,23 +19,24 @@
 | **X** / **B** | 微调转向中位，每按一次分别减小 / 增大 0.5°。 |
 | **LB + RB** | 启动转向自检。舵机依次转到 40° → 90° → 140° → 90°，期间电调保持中位。 |
 
-> **版本区别**　[旧版程序](main%281%29.cpp)中，按住 **A** 会让油门回到中位、转向回正。在 `src.ino` 中，**A** 只会设置油门上限。
+> [!IMPORTANT]
+> 从[旧版](https://github.com/Unicorn-Ulink/RC-vehicle/blob/legacy/README.zh-CN.md)切换过来时请注意，**LT** 现在发送刹车指令，**A** 将油门上限设为 60%。如果一直按着 **RT**，按下 **A** 后仍有油门输出。
 
 ## 硬件接线
 
 | ESP32 输出引脚 | 设备 | 控制信号 |
 | --- | --- | --- |
-| GPIO 25 | 电调 | 50 Hz PWM，中位脉宽 1500 µs |
+| GPIO 25 | 电子调速器（电调） | 50 Hz PWM，中位脉宽 1500 µs |
 | GPIO 26 | 转向舵机 | 50 Hz PWM，微调前中位为 90° |
 
-车辆控制初始化后的前 3 秒内，以及检测到手柄断连时，固件都会让电调保持中位。行驶前请确认所用电调如何响应 1400 µs 的刹车指令。
+初始化后的前 3 秒内，以及检测到手柄断连时，电调信号都保持在中位。请先断开驱动电机，确认所用电调如何响应 1400 µs 的刹车指令。
 
 ## 固件配置
 
-1. 以 [src.ino](src.ino) 为入口。[main(1).cpp](main%281%29.cpp) 也定义了 `setup()` 和 `loop()`，两个文件应分开编译。
-2. 使用 ESP32 的 Arduino 开发环境，安装 **ESP32Servo** 和 **NimBLE-Arduino**。将仓库中的 Xbox 头文件所在目录加入编译器的头文件搜索路径，并将 [XboxControllerNotificationParser.cpp](XboxControllerNotificationParser.cpp) 和主程序一起编译。
-3. 将 `xboxController` 构造函数里的蓝牙 MAC 地址替换为自己手柄的地址。
-4. 上传后，以 **115200** 波特率打开串口监视器。查看 `connected` 和 `waitingFirstNotification`，确认手柄是否已连接、ESP32 是否收到手柄数据。
+1. 在 Arduino IDE 中安装 ESP32 开发板支持包、**ESP32Servo** 和 **NimBLE-Arduino 2.x**。
+2. 将仓库内的 [XboxController](libraries/XboxController) 文件夹整体复制到 Arduino 项目文件夹（Sketchbook）的 `libraries` 目录下，保留其中的四个文件。
+3. 打开 [RCVehicle.ino](RCVehicle/RCVehicle.ino)，将 `xboxController` 中的蓝牙 MAC 地址换成自己的手柄地址，选择对应的 ESP32 开发板。
+4. 上传后，以 **115200** 波特率打开串口监视器。收到手柄数据后，应能看到 `connected=1` 和 `waitingFirstNotification=0`。
 
 ## 实车照片
 

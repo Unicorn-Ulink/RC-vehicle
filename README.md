@@ -1,14 +1,14 @@
 # Xbox RC Vehicle
 
-Drive an RC car with an Xbox controller. An ESP32 receives input over Bluetooth Low Energy and sends PWM signals to the electronic speed controller (ESC) and steering servo.
+**main · Current**　|　[legacy · Original](https://github.com/Unicorn-Ulink/RC-vehicle/tree/legacy)　|　[test · Experiments](https://github.com/Unicorn-Ulink/RC-vehicle/tree/test)　|　[简体中文](README.zh-CN.md)
 
-[简体中文](README.zh-CN.md) · [Controls](#controls) · [Hardware](#hardware) · [Firmware](#firmware) · [Vehicle photo](#vehicle-photo)
+Drive an RC car with an Xbox controller over Bluetooth Low Energy. The ESP32 handles throttle, braking and steering, with a **60% throttle limit** at startup.
 
-![Xbox controller layout for src.ino. The controls are listed below.](images/controls.svg)
+[Controls](#controls) · [Hardware](#hardware) · [Firmware](#firmware) · [Vehicle photo](#vehicle-photo)
+
+![Xbox controller with a brake on LT and a throttle limit on A. Full bindings below.](images/controls.svg)
 
 ## Controls
-
-These bindings apply to [src.ino](src.ino). The car starts with a **60% throttle limit**.
 
 | Input | Action |
 | --- | --- |
@@ -19,23 +19,24 @@ These bindings apply to [src.ino](src.ino). The car starts with a **60% throttle
 | **X** / **B** | Adjust steering trim by −0.5° / +0.5° per press. |
 | **LB + RB** | Run the steering check at 40° → 90° → 140° → 90° with the ESC at neutral. |
 
-> **Version difference** — In the [legacy sketch](main%281%29.cpp), holding **A** commands neutral throttle and centers the steering. In `src.ino`, **A** only sets the throttle limit.
+> [!IMPORTANT]
+> Switching from [legacy](https://github.com/Unicorn-Ulink/RC-vehicle/tree/legacy)? **LT** now sends a brake command and **A** sets the 60% limit. Pressing **A** while holding **RT** still commands throttle.
 
 ## Hardware
 
 | ESP32 output | Device | Signal |
 | --- | --- | --- |
-| GPIO 25 | ESC | 50 Hz PWM, 1500 µs neutral |
+| GPIO 25 | Electronic speed controller (ESC) | 50 Hz PWM, 1500 µs neutral |
 | GPIO 26 | Steering servo | 50 Hz PWM, 90° center before trim |
 
-The firmware holds the ESC at neutral for the first three seconds after setup and whenever it detects a controller disconnect. Check how your ESC interprets the 1400 µs brake command before driving.
+The ESP32 holds the ESC at neutral for the first three seconds and when it detects a disconnect. Check your ESC’s response to the 1400 µs brake command with the drive motor disconnected before testing under power.
 
 ## Firmware
 
-1. Use [src.ino](src.ino) as the entry point. Keep [main(1).cpp](main%281%29.cpp) out of the same build because both files define `setup()` and `loop()`.
-2. Use Arduino for ESP32 with **ESP32Servo** and **NimBLE-Arduino**. Include the bundled Xbox headers in the compiler’s include path and compile [XboxControllerNotificationParser.cpp](XboxControllerNotificationParser.cpp) with the sketch.
-3. Replace the Bluetooth MAC address in the `xboxController` constructor with your controller’s address.
-4. After uploading, open the serial monitor at **115200 baud**. Check the `connected` and `waitingFirstNotification` fields to see whether the ESP32 is receiving input.
+1. Install the ESP32 board package, **ESP32Servo** and **NimBLE-Arduino 2.x** in the Arduino IDE.
+2. Copy the bundled [XboxController](libraries/XboxController) folder into the `libraries` directory of your Arduino sketchbook. Keep its four files together.
+3. Open [RCVehicle.ino](RCVehicle/RCVehicle.ino), set the Bluetooth MAC address in `xboxController` to your controller’s address and select your ESP32 board.
+4. After uploading, open the serial monitor at **115200 baud**. Look for `connected=1` and `waitingFirstNotification=0` once controller input arrives.
 
 ## Vehicle photo
 
