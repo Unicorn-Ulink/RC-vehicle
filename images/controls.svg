@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="376" viewBox="0 0 1120 376" role="img" aria-labelledby="title desc">
+  <title id="title">Legacy Xbox controls for the ESP32 RC vehicle</title>
+  <desc id="desc">Right trigger commands forward, left trigger commands reverse. Both are capped at 70 percent. Steer with the left stick. Hold A for neutral throttle and centered steering.</desc>
+  <rect width="1120" height="376" rx="20" fill="#0c182b"/>
+  <g fill="none" stroke="#243750" stroke-width="1.5">
+    <path d="M42 130H286M42 238H286M834 130H1078M834 238H1078"/>
+    <circle cx="560" cy="188" r="166"/>
+    <circle cx="560" cy="188" r="146"/>
+    <path d="M560 10V366M308 188H812" stroke-dasharray="4 8"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- Triggers and bumpers -->
+    <g fill="#3c382e" stroke="#f9bb6a" stroke-width="2.5">
+      <rect x="408" y="40" width="70" height="63" rx="16"/>
+      <rect x="642" y="40" width="70" height="63" rx="16"/>
+      <path d="M382 118Q382 82 417 82H486L496 113Z M738 118Q738 82 703 82H634L624 113Z"/>
+    </g>
+    <g fill="#ffe2b8" font-size="22" font-weight="bold" text-anchor="middle">
+      <text x="443" y="68">LT</text><text x="677" y="68">RT</text>
+      <text x="443" y="104" font-size="18" fill="#aaa59c">LB</text><text x="677" y="104" font-size="18" fill="#aaa59c">RB</text>
+    </g>
+    <!-- Shell -->
+    <path d="M430 110H690Q736 110 756 178L786 289Q798 350 741 339Q718 334 670 267H450Q402 334 379 339Q322 350 334 289L364 178Q384 110 430 110Z" fill="#223754" stroke="#91a8c6" stroke-width="3"/>
+    <path d="M368 189L350 273M752 189L770 273" fill="none" stroke="#435c7b" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#0c182b" stroke-width="3">
+      <circle cx="440" cy="173" r="40" stroke="#f9bb6a"/>
+      <circle cx="440" cy="173" r="28" fill="#413933" stroke="#ce9d69"/>
+      <circle cx="611" cy="224" r="30" stroke="#456181"/>
+      <circle cx="611" cy="224" r="20" fill="#263b54" stroke="#3b516f"/>
+      <path d="M495 197H515V214H532V234H515V251H495V234H478V214H495Z" stroke="#627999" stroke-linejoin="round"/>
+    </g>
+    <path d="M420 173H460M428 165L420 173L428 181M452 165L460 173L452 181" fill="none" stroke="#ffe2b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <g fill="#91a8c6"><circle cx="523" cy="165" r="6"/><circle cx="597" cy="165" r="6"/></g>
+    <path d="M540 149L551 129H561L550 149Z" fill="#76dafa"/>
+    <path d="M554 149L565 129H575L564 149Z" fill="#587cfa"/>
+    <path d="M568 149L579 129H589L578 149Z" fill="#ff745f"/>
+    <!-- Face buttons -->
+    <g font-size="22" font-weight="bold" text-anchor="middle" fill="#0c182b">
+      <circle cx="681" cy="139" r="20" fill="#52657b"/><text x="681" y="147">Y</text>
+      <circle cx="647" cy="173" r="20" fill="#52657b"/><text x="647" y="181">X</text>
+      <circle cx="715" cy="173" r="20" fill="#52657b"/><text x="715" y="181">B</text>
+      <circle cx="681" cy="207" r="20" fill="#7ee4a2"/><text x="681" y="215">A</text>
+    </g>
+    <!-- Key and action pairs -->
+    <g font-size="21" font-weight="bold" letter-spacing="1.5" fill="#ffd596">
+      <text x="42" y="61">LT</text>
+      <text x="42" y="169">LEFT STICK</text>
+      <text x="42" y="277">THROTTLE LIMIT</text>
+      <text x="834" y="61">RT</text>
+      <text x="834" y="169" fill="#7ee4a2">HOLD A</text>
+      <text x="834" y="277">STEERING</text>
+    </g>
+    <g font-size="30" font-weight="bold" fill="#f1f6ff">
+      <text x="42" y="100">Reverse</text>
+      <text x="42" y="208">Steer</text>
+      <text x="42" y="316" font-size="28">70% fixed</text>
+      <text x="834" y="100">Forward</text>
+      <text x="834" y="208" font-size="26">Neutral + center</text>
+      <text x="834" y="316">45° to 135°</text>
+    </g>
+  </g>
+</svg>
