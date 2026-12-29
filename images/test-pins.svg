@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 304" width="1120" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Test sketches and ESP32 signal pins</title>
+  <desc id="desc">The serial sketch and unfinished Bluetooth prototype run separately. Both use GPIO 16 for the ESC signal and GPIO 17 for the steering servo.</desc>
+  <rect width="1120" height="304" rx="20" fill="#0c182b"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M324 84H454M441 75L454 84L441 93" stroke="#82e5e2"/>
+    <path d="M324 220H454" stroke="#ffd596" stroke-dasharray="7 10"/>
+    <path d="M441 211L454 220L441 229" stroke="#ffd596"/>
+    <path d="M678 84H808M795 75L808 84L795 93M678 220H808M795 211L808 220L795 229" stroke="#97bcff"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="32" y="32" width="292" height="104" rx="14" fill="#122e3e" stroke="#3b747e"/>
+    <rect x="32" y="168" width="292" height="104" rx="14" fill="#302932" stroke="#9e7755"/>
+    <rect x="462" y="32" width="216" height="240" rx="16" fill="#223754" stroke="#91a8c6"/>
+    <rect x="816" y="32" width="272" height="104" rx="14" fill="#172a47" stroke="#436792"/>
+    <rect x="816" y="168" width="272" height="104" rx="14" fill="#172a47" stroke="#436792"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#f1f6ff" font-weight="bold">
+    <text x="56" y="77">Serial monitor</text>
+    <text x="56" y="116" fill="#82e5e2" font-size="24">115200 baud</text>
+    <text x="56" y="212">Bluetooth SPP</text>
+    <text x="56" y="250" fill="#ffd596" font-size="24">Unfinished</text>
+    <text x="390" y="160" text-anchor="middle" font-size="20" fill="#a4b6ce">OR</text>
+    <g text-anchor="middle">
+      <text x="570" y="146" font-size="40">ESP32</text>
+      <text x="570" y="182" font-size="20" fill="#b5c6de" letter-spacing="2">TEST PINS</text>
+      <g stroke="#8fa8c9" stroke-width="5" stroke-linecap="round">
+        <path d="M494 55V69M532 55V69M570 55V69M608 55V69M646 55V69"/>
+        <path d="M494 235V249M532 235V249M570 235V249M608 235V249M646 235V249"/>
+      </g>
+    </g>
+    <text x="840" y="75" fill="#a6c7ff" font-size="23">GPIO 16</text>
+    <text x="840" y="112">ESC signal</text>
+    <text x="840" y="211" fill="#a6c7ff" font-size="23">GPIO 17</text>
+    <text x="840" y="248">Steering servo</text>
+  </g>
+</svg>
